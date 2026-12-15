@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "VideoDownloadHelper Iron",
+  "short_name": "VDH Iron",
+  "version": "1.0",
+  "description": "Detects videos and streams on the page and hands them to the Video DownloadHelper Mac app.",
+  "icons": { "48": "icon-48.png", "96": "icon-96.png", "128": "icon-128.png" },
+  "action": {
+    "default_title": "VideoDownloadHelper Iron",
+    "default_popup": "popup.html",
+    "default_icon": { "48": "icon-48.png", "96": "icon-96.png" }
+  },
+  "background": {
+    "scripts": ["hls.js", "dash.js", "background.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "permissions": ["webRequest", "tabs", "storage", "cookies", "nativeMessaging"],
+  "host_permissions": ["http://*/*", "https://*/*"]
+}

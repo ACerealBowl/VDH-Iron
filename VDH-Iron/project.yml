@@ -1,0 +1,73 @@
+# Generate the Xcode project with:  brew install xcodegen && xcodegen
+name: VideoDownloadHelper
+options:
+  bundleIdPrefix: cereale.macVDH
+  deploymentTarget:
+    macOS: "13.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    MARKETING_VERSION: "1.4"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  VideoDownloadHelper:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - Shared
+      - path: Helpers/ffmpeg
+        buildPhase: resources
+        optional: true
+    dependencies:
+      - target: VDHExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cereale.macVDH.VideoDownloadHelper
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: VDHfork
+        PRODUCT_NAME: "VDH Iron"
+    info:
+      path: Config/App-Info.plist
+      properties:
+        CFBundleDisplayName: VDH Iron
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+    postBuildScripts:
+      - name: Sign bundled ffmpeg
+        script: '"$SRCROOT/scripts/sign-ffmpeg.sh"'
+        basedOnDependencyAnalysis: false
+
+  VDHExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Extension
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cereale.macVDH.VideoDownloadHelper.Extension
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    info:
+      path: Config/Extension-Info.plist
+      properties:
+        CFBundleDisplayName: VideoDownloadHelper Iron
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).SafariWebExtensionHandler"
+    entitlements:
+      path: Config/Extension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.temporary-exception.files.home-relative-path.read-write:
+          - /Library/Application Support/VideoDownloadHelper/

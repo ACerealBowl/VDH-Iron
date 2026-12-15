@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VideoDownloadHelper Iron</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>VideoDownloadHelper Iron</h1>
+    <span id="app-status" class="status" role="status"></span>
+  </header>
+
+  <main id="main">
+    <button id="found-head" class="section-head" aria-expanded="true" aria-controls="found-body">
+      <span class="chev" aria-hidden="true"></span>
+      <span>Available Downloads</span>
+      <span id="found-count" class="count"></span>
+    </button>
+    <div id="found-body">
+      <section id="found" aria-label="Videos on this page"></section>
+      <button id="toggle-hidden" class="link" hidden></button>
+    </div>
+
+    <div class="heading" id="dl-heading" hidden>
+      <h2>Downloads</h2>
+      <button id="clear-all" class="link">Clear finished</button>
+    </div>
+    <section id="downloads" aria-label="Downloads"></section>
+  </main>
+
+  <section id="settings" hidden aria-label="Settings">
+    <h2>Settings</h2>
+    <label class="opt"><input type="checkbox" id="set-thumbs"><span>Show thumbnails</span></label>
+    <label class="opt"><input type="checkbox" id="set-collapse"><span>Collapse Available Downloads when a download starts</span></label>
+    <label class="opt"><input type="checkbox" id="set-notify"><span>Notify me when a download finishes</span></label>
+  </section>
+
+  <footer>
+    <button id="pause" class="small">Pause detection</button>
+    <button id="settings-btn" class="small">Settings</button>
+    <button id="quit-app" class="small">Quit Mac app</button>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
