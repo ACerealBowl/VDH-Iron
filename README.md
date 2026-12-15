@@ -1,4 +1,5 @@
 # VDH Iron
+![App Icon](VDH-Iron/App/Assets.xcassets/AppIcon.appiconset/icon_128x128.png)
 
 **VDH** stands for **Video DownloadHelper**. VDH Iron is an open source, independent (totally vibe coded) spiritual successor to the Chrome extension of that name, built for Safari on macOS. It is not affiliated with the original project.
 
